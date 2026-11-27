@@ -1,12 +1,12 @@
 Summary:	Downloads Certificate Revocation Lists
 Name:		fetch-crl
-Version:	3.0.8
-Release:	2
-License:	ASL 2.0
+Version:	3.0.25
+Release:	1
+License:	Apache v2.0
 Group:		Applications/System
 URL:		http://www.nikhef.nl/grid/gridwiki/index.php/FetchCRL3
 Source0:	http://dist.eugridpma.info/distribution/util/fetch-crl3/%{name}-%{version}.tar.gz
-# Source0-md5:	0c255931d05d46ed444d76438df29dd5
+# Source0-md5:	dceae2d504d5c92116269412034637d7
 Source1:	%{name}.crontab
 BuildRequires:	rpm-perlprov >= 4.1-13
 Requires:	crondaemon
@@ -32,6 +32,9 @@ install -d $RPM_BUILD_ROOT{%{_sysconfdir}/%{name}.d,/etc/{cron.d,rc.d/init.d}}
 	ETC=$RPM_BUILD_ROOT%{_sysconfdir} \
 	CACHE=$RPM_BUILD_ROOT%{_var}/cache
 
+install -d $RPM_BUILD_ROOT%{_sbindir}
+mv $RPM_BUILD_ROOT%{_bindir}/{fetch-crl,clean-crl} $RPM_BUILD_ROOT%{_sbindir}
+
 cp -p %{SOURCE1} $RPM_BUILD_ROOT/etc/cron.d/%{name}
 
 # Remove some files that have been duplicated as docs.
@@ -47,5 +50,7 @@ rm -rf $RPM_BUILD_ROOT
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/%{name}.conf
 %config(noreplace) %verify(not md5 mtime size) /etc/cron.d/%{name}
 %attr(755,root,root) %{_sbindir}/%{name}
+%attr(755,root,root) %{_sbindir}/clean-crl
 %{_mandir}/man8/%{name}.8*
+%{_mandir}/man8/clean-crl.8*
 %dir %{_var}/cache/%{name}
